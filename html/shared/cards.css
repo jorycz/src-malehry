@@ -25,9 +25,9 @@ header {
   justify-content: space-between;
 }
 
-#sizes { display: flex; gap: 6px; }
+.sizes { display: flex; gap: 6px; }
 
-#sizes button {
+.sizes button {
   height: 44px;
   padding: 0 11px;
   border-radius: 14px;
@@ -36,7 +36,7 @@ header {
   font-size: 16px;
 }
 
-#sizes button[aria-pressed="true"] {
+.sizes button[aria-pressed="true"] {
   background: #e0e1df;
   color: var(--text);
   font-weight: 700;
@@ -44,8 +44,8 @@ header {
 
 /* Na telefonu se jinak všechny velikosti nevejdou vedle sebe */
 @media (max-width: 600px) {
-  #sizes { gap: 0; }
-  #sizes button { padding: 0 4px; border-radius: 10px; font-size: 13px; }
+  .sizes { gap: 0; }
+  .sizes button { padding: 0 4px; border-radius: 10px; font-size: 13px; }
 }
 
 /* --long a --short nastavuje showBoard v cards.js. Delší strana mřížky je vždy podél delší strany displeje. */

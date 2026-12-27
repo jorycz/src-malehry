@@ -73,12 +73,13 @@ function showBoard([long, short], cells) {
   board.replaceChildren(...cells);
 }
 
-// Velikost je pole čísel, na tlačítku jsou spojená křížkem. Vytvoří tlačítka velikostí a zavolá onSelect s naposledy zvolenou, poprvé s první v seznamu
-function setupSizes(game, list, onSelect) {
+// Velikost je pole čísel, na tlačítku jsou spojená křížkem. Vytvoří tlačítka velikostí a zavolá onSelect s naposledy zvolenou, poprvé s výchozí.
+// Další skupina tlačítek na stejné stránce potřebuje vlastní container a jiný název game.
+function setupSizes(game, list, onSelect, { container = sizes, initial = list[0] } = {}) {
   const storageKey = game + '-size';
 
   function select(size) {
-    for (const button of sizes.children) {
+    for (const button of container.children) {
       button.setAttribute('aria-pressed', String(button.dataset.size === size.join('x')));
     }
     onSelect(size);
@@ -95,7 +96,7 @@ function setupSizes(game, list, onSelect) {
       } catch { /* velikost se jen nezapamatuje */ }
       select(size);
     });
-    sizes.append(button);
+    container.append(button);
   }
 
   // localStorage může být v prohlížeči zakázané, hra musí fungovat i bez něj
@@ -103,5 +104,5 @@ function setupSizes(game, list, onSelect) {
   try {
     saved = localStorage.getItem(storageKey);
   } catch { /* použije se výchozí velikost */ }
-  select(list.find((size) => size.join('x') === saved) || list[0]);
+  select(list.find((size) => size.join('x') === saved) || initial);
 }

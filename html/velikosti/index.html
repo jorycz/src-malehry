@@ -15,7 +15,14 @@
   <header>
     <a class="home" href="../index.html" aria-label="Domů">🏠</a>
     <button id="reset" type="button" aria-label="Nové obrázky">🔄</button>
-    <div id="sizes" role="group" aria-label="Počet různých obrázků"></div>
+    <div class="option">
+      <span>Velikosti</span>
+      <div id="steps" class="sizes" role="group" aria-label="Počet velikostí v řadě"></div>
+    </div>
+    <div class="option">
+      <span>Řady</span>
+      <div id="sizes" class="sizes" role="group" aria-label="Počet řad, každá má jiný obrázek"></div>
+    </div>
   </header>
   <main>
     <div id="tray"></div>
