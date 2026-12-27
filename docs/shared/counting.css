@@ -127,3 +127,7 @@ main {
 @media (max-width: 600px) {
   #operation button { min-width: 27px; font-size: 22px; }
 }
+
+@media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+  #operation button { min-width: min(88px, 6.5vw); font-size: 52px; }
+}

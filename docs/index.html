@@ -28,6 +28,9 @@
     .game:active { transform: scale(.97); }
     .game .icon { display: block; font-size: 120px; line-height: 1.2; }
     .game .name { display: block; margin-top: 12px; font-size: 30px; font-weight: 700; }
+    @media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+      main { padding-top: 112px; }
+    }
   </style>
 </head>
 <body>

@@ -181,3 +181,11 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .inner { transition: none; }
 }
+
+/* Dvojnásobná lišta na tabletu na šířku, viz style.css. Jednotky vw hlídají, aby se volby vešly i na menší tablet. */
+@media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+  body { --header: 108px; }
+  #reset { width: min(168px, 14vw); height: 88px; border-radius: 26px; font-size: 56px; }
+  .sizes button { height: 88px; padding: 0 1.2vw; border-radius: 24px; font-size: min(32px, 2.7vw); }
+  .option { gap: 8px; font-size: min(28px, 2vw); }
+}

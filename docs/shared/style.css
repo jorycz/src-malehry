@@ -85,3 +85,10 @@ button {
   height: 100%;
   border: 0;
 }
+
+/* Na tabletu na šířku jsou tlačítka nahoře dvojnásobná. Stejnou podmínku mají i styly her. */
+@media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+  .home, .fullscreen { width: 88px; height: 88px; border-radius: 24px; font-size: 52px; }
+  .fullscreen svg { width: 48px; }
+  .has-fullscreen header::before { width: 88px; }
+}

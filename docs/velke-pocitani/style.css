@@ -4,3 +4,7 @@
   .option span { display: none; }
   #level button { min-width: 24px; font-size: 16px; }
 }
+
+@media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+  #level button { min-width: 6vw; font-size: 36px; }
+}
