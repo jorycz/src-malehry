@@ -26,6 +26,5 @@ Přetahování obrázků (Třídění, Velikosti) je v `docs/shared/drag.js` a `
 
 Web je ve složce `docs/`, protože jen tu (nebo kořen repozitáře) umí GitHub Pages zveřejnit z větve bez workflow.
 
-- **GitHub Pages**: jednou nastavit *Settings → Pages → Deploy from a branch → `main`, `/docs`*. Pak se zveřejní každý push do `main`.
-  Soubor `docs/.nojekyll` vypíná zpracování Jekyllem, soubory se zveřejní tak, jak jsou.
-- **CT `dev-malehry`**: z větve `main` ho nasazuje playbook `guest-malehry.yml` z repozitáře ansible-home.
+Jednou nastavit *Settings → Pages → Deploy from a branch → `main`, `/docs`*. Pak se zveřejní každý push do `main`.
+Soubor `docs/.nojekyll` vypíná zpracování Jekyllem, soubory se zveřejní tak, jak jsou.
