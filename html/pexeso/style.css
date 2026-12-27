@@ -116,7 +116,8 @@ header {
   transform: rotateY(180deg);
 }
 
-.card.found .front { box-shadow: 0 0 0 4px #a9cfae; }
+/* 4px ven a 1px dovnitř, aby se rámečky sousedních dlaždic na telefonu nepřekrývaly */
+.card.found .front { box-shadow: 0 0 0 4px #84c18d, inset 0 0 0 1px #84c18d; }
 
 /* Tenký proužek, který ukazuje zbývající čas do dalšího kola */
 #wait {

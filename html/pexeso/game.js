@@ -1,7 +1,7 @@
 'use strict';
 
 // Po odkrytí druhého obrázku nejde tuto dobu odkrýt další. Pak se různé obrázky otočí zpět, nalezená dvojice zůstane.
-const PAUSE_MS = 5000;
+const PAUSE_MS = 4000;
 
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
 const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5]];
