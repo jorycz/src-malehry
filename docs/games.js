@@ -4,4 +4,5 @@ const GAMES = [
   { folder: 'schovavana', name: 'Schovávaná', icon: '🙈', color: '#e9dfc9' },
   { folder: 'trideni', name: 'Třídění', icon: '🧺', color: '#d3e3d0' },
   { folder: 'velikosti', name: 'Velikosti', icon: '🐘', color: '#ead8d8' },
+  { folder: 'pocitani', name: 'Počítání', icon: '🧮', color: '#dcd8e8' },
 ];

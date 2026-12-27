@@ -20,6 +20,8 @@ Obrázky jsou emoji v seznamu `PICTURES` v `docs/shared/cards.js`, společném p
   `docs/trideni/game.js`. Nové místo = skupina v `PICTURE_GROUPS`, obrázek `docs/trideni/<místo>.svg` a řádek v `PLACES`.
 - **Velikosti**: dítě seřadí 3 až 5 velikostí stejného obrázku zleva od nejmenší po největší. Řad může být víc, každá má jiný obrázek.
   Velikosti jsou v `SCALES` na začátku `docs/velikosti/game.js`.
+- **Počítání**: pro starší děti. Dítě označí pole, vyťuká číslo, pak druhé a `=` ukáže výsledek. Počítá se s obrázky nebo s čísly.
+  Čísla omezená nejsou, nejvyšší počty obrázků jsou v `PICTURE_LIMITS` na začátku `docs/pocitani/game.js`.
 
 Přetahování obrázků (Třídění, Velikosti) je v `docs/shared/drag.js` a `drag.css`.
 
