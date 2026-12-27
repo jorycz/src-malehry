@@ -1,24 +1,30 @@
 'use strict';
 
-// Společné pro hry s obrázky na otočných kartičkách. Stránka musí mít prvky #board a #sizes.
+// Společné pro hry s obrázky na otočných kartičkách. Stránka musí mít prvek #sizes a pro showBoard i #board.
 
 // Vybírají se náhodně. Nepřidávat obrázky, které si malé dítě splete s jiným (např. tygr a lev),
 // ani úplně nová emoji, starší tablety je nezobrazí.
-const PICTURES = [
-  // zvířata
-  '🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔', '🐧', '🦉', '🦆', '🐴', '🦄', '🐑', '🐘',
-  '🦒', '🦓', '🐪', '🐊', '🐢', '🐍', '🐙', '🦀', '🐟', '🐳', '🦔', '🦜', '🦖', '🐝', '🦋', '🐌', '🐞',
-  // jídlo
-  '🍎', '🍌', '🍓', '🍇', '🍉', '🍒', '🍍', '🍐', '🍋', '🥕', '🌽', '🥦', '🍄', '🥚', '🧀', '🍞', '🥐', '🥨', '🍕', '🍔',
-  '🍟', '🍦', '🍩', '🍪', '🎂', '🍭', '🥛',
-  // vozidla
-  '🚗', '🚌', '🚒', '🚓', '🚑', '🚚', '🚜', '🚂', '🚀', '🚁', '🚲', '🛵', '⛵', '🚢',
-  // příroda
-  '🌻', '🌷', '🌵', '🌳', '🍀', '🌈', '🌙', '🔥', '⛄',
-  // věci
-  '🎈', '🏠', '🎁', '⚽', '🏀', '🧸', '🧩', '🎨', '🎸', '🥁', '🎺', '🎹', '🔔', '🔑', '🔨', '⏰', '💡', '📷', '📞', '📚',
-  '👟', '🧦', '🧤', '🧢', '🎩', '👑', '👓', '☔', '🛁', '🚪', '🤖',
-];
+// Skupiny používá hra Třídění: v jedné skupině smí být jen to, co patří na stejné místo.
+const PICTURE_GROUPS = {
+  animals: [
+    '🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔', '🐧', '🦉', '🦆', '🐴', '🦄', '🐑', '🐘',
+    '🦒', '🦓', '🐪', '🐊', '🐢', '🐍', '🐙', '🦀', '🐟', '🐳', '🦔', '🦜', '🦖', '🐝', '🦋', '🐌', '🐞',
+  ],
+  food: [
+    '🍎', '🍌', '🍓', '🍇', '🍉', '🍒', '🍍', '🍐', '🍋', '🥕', '🌽', '🥦', '🥚', '🧀', '🍞', '🥐', '🥨', '🍕', '🍔',
+    '🍟', '🍦', '🍩', '🍪', '🎂', '🍭', '🥛',
+  ],
+  clothes: ['👟', '👢', '🧦', '🧤', '🧣', '🧢', '🎩', '👒', '👕', '👖', '👗', '🧥'],
+  roadVehicles: ['🚗', '🚌', '🚒', '🚓', '🚑', '🚚', '🚜', '🚲', '🛵'],
+  toys: ['🧸', '🧩', '🎲', '⚽', '🏀', '🎈', '🤖'],
+  // Nikam jednoznačně nepatří, do třídění se nepoužívají
+  other: [
+    '🚂', '🚀', '🚁', '⛵', '🚢', '🌻', '🌷', '🌵', '🌳', '🍀', '🍄', '🌈', '🌙', '🔥', '⛄', '🏠', '🎁', '🎨', '🎸', '🥁',
+    '🎺', '🎹', '🔔', '🔑', '🔨', '⏰', '💡', '📷', '📞', '📚', '👑', '👓', '☔', '🛁', '🚪',
+  ],
+};
+
+const PICTURES = Object.values(PICTURE_GROUPS).flat();
 
 const board = document.getElementById('board');
 const sizes = document.getElementById('sizes');
@@ -62,7 +68,7 @@ function showBoard([long, short], cells) {
   board.replaceChildren(...cells);
 }
 
-// Vytvoří tlačítka velikostí a zavolá onSelect s naposledy zvolenou, poprvé s první v seznamu
+// Velikost je pole čísel, na tlačítku jsou spojená křížkem. Vytvoří tlačítka velikostí a zavolá onSelect s naposledy zvolenou, poprvé s první v seznamu
 function setupSizes(game, list, onSelect) {
   const storageKey = game + '-size';
 

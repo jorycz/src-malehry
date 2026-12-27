@@ -1,0 +1,82 @@
+main {
+  height: calc(var(--height) - var(--header));
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+}
+
+/* Sloupce a --tile počítá layout v game.js */
+#tray {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--gap);
+  place-content: center;
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border-radius: 16%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 14%);
+  /* Rozměry řádku podle písma s emoji, jinak obrázek není svisle uprostřed */
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: calc(var(--tile) * .66);
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .3s, opacity .3s;
+}
+
+.picture.dragged {
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 10px 22px rgb(0 0 0 / 22%);
+  transition: none;
+}
+
+.picture.selected { box-shadow: 0 0 0 5px #6f97ad; }
+
+/* Místo po obrázku zůstane prázdné, aby se ostatní neposouvaly */
+.picture.placed {
+  position: relative;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#places {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.place {
+  flex: 1;
+  max-width: 230px;
+  min-width: 0;
+  padding: 8px 4px 6px;
+  border-radius: 20px;
+  background: #e2e3e0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.place img {
+  display: block;
+  width: 100%;
+  height: min(19vh, 24vw, 170px);
+  margin-bottom: 4px;
+  pointer-events: none;
+}
+
+.place.over { background: #cbd8df; }
+
+@media (max-width: 600px), (max-height: 500px) {
+  .place { font-size: 13px; border-radius: 14px; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="22" cy="42" r="15" fill="#7cb56b"/><circle cx="79" cy="40" r="17" fill="#8fc47c"/>
+  <rect x="20" y="50" width="5" height="34" fill="#8a6246"/><rect x="77" y="50" width="5" height="34" fill="#8a6246"/>
+  <path d="M0 84h100v10a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#8fc47c"/>
+  <path d="M38 100l6-16h12l6 16z" fill="#ecd9a8"/>
+  <g fill="#c58f5c"><rect x="2" y="62" width="5" height="26" rx="2"/><rect x="11" y="62" width="5" height="26" rx="2"/><rect x="20" y="62" width="5" height="26" rx="2"/><rect x="75" y="62" width="5" height="26" rx="2"/><rect x="84" y="62" width="5" height="26" rx="2"/><rect x="93" y="62" width="5" height="26" rx="2"/><rect x="0" y="67" width="30" height="4"/><rect x="0" y="78" width="30" height="4"/><rect x="70" y="67" width="30" height="4"/><rect x="70" y="78" width="30" height="4"/></g>
+  <rect x="28" y="26" width="8" height="62" rx="2" fill="#a06d45"/><rect x="64" y="26" width="8" height="62" rx="2" fill="#a06d45"/>
+  <rect x="18" y="8" width="64" height="28" rx="7" fill="#f2b84b"/><rect x="21" y="11" width="58" height="22" rx="5" fill="#fbd77f"/>
+  <text x="50" y="29.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#7a4e2c">ZOO</text>
+  <g fill="#a06d45"><ellipse cx="50" cy="66" rx="7" ry="6"/><circle cx="41" cy="58" r="3"/><circle cx="47" cy="53.5" r="3"/><circle cx="53" cy="53.5" r="3"/><circle cx="59" cy="58" r="3"/></g>
+</svg>

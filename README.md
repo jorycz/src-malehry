@@ -15,6 +15,8 @@ Obrázky jsou emoji v seznamu `PICTURES` v `html/shared/cards.js`, společném p
 - **Pexeso**: velikosti a délka pauzy jsou konstanty na začátku `html/pexeso/game.js`.
 - **Schovávaná**: ťuknutí obrázek schová nebo ukáže, dítě hádá, který chybí. Tlačítko 🔄 začne znovu s jinými obrázky.
   Velikosti jsou na začátku `html/schovavana/game.js`.
+- **Třídění**: dítě přetáhne obrázek na místo, kam patří (nebo ťukne na obrázek a pak na místo). Místa a úrovně jsou na začátku
+  `html/trideni/game.js`. Nové místo = skupina v `PICTURE_GROUPS`, obrázek `html/trideni/<místo>.svg` a řádek v `PLACES`.
 
 ## Nasazení
 

@@ -2,4 +2,5 @@
 const GAMES = [
   { folder: 'pexeso', name: 'Pexeso', icon: '🐶', color: '#cfe0ea' },
   { folder: 'schovavana', name: 'Schovávaná', icon: '🙈', color: '#e9dfc9' },
+  { folder: 'trideni', name: 'Třídění', icon: '🧺', color: '#d3e3d0' },
 ];

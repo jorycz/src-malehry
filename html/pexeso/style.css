@@ -18,26 +18,3 @@
   background: #b9c6ce;
   transform: scaleX(0);
 }
-
-#win {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 24px;
-  background: rgb(238 238 236 / 88%);
-}
-
-#win[hidden] { display: none; }
-
-#win p { margin: 0; font-size: clamp(44px, 11vw, 96px); font-weight: 700; }
-
-#again {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: #cfe3d1;
-  font-size: 80px;
-  line-height: 1;
-}
