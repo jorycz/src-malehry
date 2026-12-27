@@ -17,17 +17,41 @@ body {
   gap: 30px;
 }
 
+.figure {
+  position: relative;
+  --badge: 38px;
+}
+
 .figure svg { display: block; height: var(--figure); }
+
+/* Body v rohu vedle hlavy panáčka */
+.points {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  min-width: var(--badge);
+  height: var(--badge);
+  padding: 0 4px;
+  border: 3px solid var(--player);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--text);
+  font-size: calc(var(--badge) * .6);
+  font-weight: 700;
+  line-height: 1;
+}
 
 #players .figure {
   padding: 4px;
   border-radius: 24px;
-  opacity: .6;
 }
+
+#players .figure:not(.active) svg { opacity: .6; }
 
 /* Zelená aura hráče na tahu, uvnitř je bílá, aby v ní nesplýval zelený panáček */
 #players .figure.active {
-  opacity: 1;
   background: #fff;
   box-shadow: 0 0 0 4px #35b44a, 0 0 16px 9px rgb(53 180 74 / 65%);
 }
@@ -57,6 +81,38 @@ body {
   #players { gap: 14px; }
   #players .figure { padding: 2px 6px; border-radius: 14px; }
   #players .figure.active { box-shadow: 0 0 0 3px #35b44a, 0 0 9px 5px rgb(53 180 74 / 65%); }
+}
+
+/* Body na konci hry */
+#results {
+  --figure: clamp(48px, 13vw, 110px);
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 40px);
+  padding-top: 40px;
+}
+
+.winner::before {
+  content: "👑";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: calc(var(--figure) * .42);
+  line-height: 1;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .figure { --badge: 23px; }
+  .points { border-width: 2px; right: -8px; }
+}
+
+@media (max-height: 500px) {
+  #win { gap: 14px; }
+  #win p { font-size: 40px; }
+  #results { --figure: 56px; padding-top: 24px; }
+  #again { width: 90px; height: 90px; font-size: 48px; }
 }
 
 /* Otázka na počet hráčů, lišta zůstává přístupná kvůli volbě velikosti */

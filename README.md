@@ -12,7 +12,7 @@ takže web funguje na vlastním serveru, na github.io v podsložce i po otevřen
 
 Obrázky jsou emoji v seznamu `PICTURES` v `html/shared/cards.js`, společném pro všechny hry. Kartičky a mřížka jsou v `cards.js` a `cards.css` tamtéž.
 
-- **Pexeso**: pro 1 až 5 hráčů, kdo najde dvojici, hraje dál. Barvy hráčů, velikosti a volby čekání jsou konstanty na začátku `html/pexeso/game.js`.
+- **Pexeso**: pro 1 až 5 hráčů, kdo najde dvojici, dostane bod a hraje dál. Barvy hráčů, velikosti a volby čekání jsou konstanty na začátku `html/pexeso/game.js`.
 - **Schovávaná**: ťuknutí obrázek schová nebo ukáže, dítě hádá, který chybí. Tlačítko 🔄 začne znovu s jinými obrázky.
   Velikosti jsou na začátku `html/schovavana/game.js`.
 - **Třídění**: dítě přetáhne obrázek na místo, kam patří (nebo ťukne na obrázek a pak na místo). Místa a úrovně jsou na začátku
