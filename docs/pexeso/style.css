@@ -161,23 +161,24 @@ body {
 
 /* Na telefonu na výšku má lišta dva řádky, čekání a velikosti se vedle sebe nevejdou */
 @media (max-width: 600px) {
-  body { --header: 96px; }
+  body { --header: 102px; }
 
+  /* Horní okraj 10px drží domeček v rovině s tlačítkem celé obrazovky */
   header {
+    padding-top: 10px;
     display: grid;
-    grid-template-columns: 44px auto 1fr;
+    grid-template-columns: auto auto 1fr;
     column-gap: 12px;
-    align-content: center;
+    align-content: start;
     align-items: center;
     justify-items: end;
   }
 
-  .home { grid-row: 1 / 3; }
   #reset { height: 40px; }
-  #sizes { grid-column: 2 / 4; }
+  #sizes { grid-column: 1 / 4; }
 }
 
-@media (min-width: 601px) and (max-width: 760px) {
+@media (min-width: 601px) and (max-width: 900px) {
   #reset { width: 56px; }
   .sizes { gap: 2px; }
   .sizes button { padding: 0 5px; font-size: 14px; }

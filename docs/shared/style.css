@@ -35,14 +35,52 @@ button {
 
 :focus-visible { outline: 4px solid #6f97ad; outline-offset: 3px; }
 
-/* Tlačítko zpět na úvodní stránku: <a class="home" href="../index.html" aria-label="Domů">🏠</a> */
-.home {
+/* Tlačítko zpět na úvodní stránku: <a class="home" href="../index.html" aria-label="Domů">🏠</a>
+   a tlačítko celé obrazovky, které přidává fullscreen.js */
+.home, .fullscreen {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 14px;
   background: #e0e1df;
   font-size: 24px;
   text-decoration: none;
+}
+
+.fullscreen {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 11;
+}
+
+.fullscreen svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.has-fullscreen .home { margin-left: 54px; }
+
+@media (max-width: 600px), (max-height: 500px) {
+  .fullscreen { left: 10px; }
+}
+
+@media (max-width: 600px) {
+  .home, .fullscreen { width: 40px; }
+  .has-fullscreen .home { margin-left: 45px; }
+}
+
+/* Stránka otevřená na celé obrazovce, viz fullscreen.js */
+.page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

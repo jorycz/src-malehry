@@ -6,6 +6,7 @@ takže web funguje na vlastním serveru, na github.io v podsložce i po otevřen
 ## Přidání hry
 
 1. Vytvořit složku hry s `index.html`, např. `docs/puzzle/index.html`. Společný vzhled a tlačítko domů jsou v `docs/shared/style.css`, vzor je `docs/pexeso/`.
+   Tlačítko pro celou obrazovku přidá `<script src="../shared/fullscreen.js"></script>`.
 2. Přidat řádek do `docs/games.js`. Dlaždice na úvodní stránce se vytvoří sama.
 
 ## Hry s obrázky
