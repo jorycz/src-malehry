@@ -1,0 +1,64 @@
+/* --tile a uspořádání (vedle sebe, nebo pod sebou) počítá layout v game.js */
+main {
+  height: calc(var(--height) - var(--header));
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+main.beside { flex-direction: row; }
+
+#tray {
+  display: grid;
+  grid-template-columns: repeat(4, var(--tile));
+  grid-auto-rows: var(--tile);
+  gap: var(--gap);
+}
+
+#rows {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Klín na pozadí řady ukazuje, že se řadí od malého po velké */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, var(--tile));
+  grid-auto-rows: var(--tile);
+  gap: var(--gap);
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #dcdeda;
+  clip-path: polygon(0 88%, 100% 0, 100% 100%, 0 100%);
+}
+
+.slot { position: relative; }
+
+.slot .target {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 3px dashed #aab4ba;
+  border-radius: 16%;
+  background: transparent;
+}
+
+.slot .target.over { background: #cbd8df; }
+
+/* Zařazený obrázek překryje místo */
+.slot .picture {
+  position: relative;
+  z-index: 5;
+  cursor: default;
+}
+
+.row.done .picture { box-shadow: 0 0 0 4px #84c18d; }

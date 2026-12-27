@@ -1,0 +1,29 @@
+/* Obrázky k přetahování, velikost dlaždice --tile nastavuje hra */
+.picture {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border-radius: 16%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 14%);
+  /* Rozměry řádku podle písma s emoji, jinak obrázek není svisle uprostřed */
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: calc(var(--tile) * .66 * var(--scale, 1));
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .3s, opacity .3s;
+}
+
+.picture.dragged {
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 10px 22px rgb(0 0 0 / 22%);
+  transition: none;
+}
+
+.picture.selected { box-shadow: 0 0 0 5px #6f97ad; }
+
+.target.over { background: #cbd8df; }

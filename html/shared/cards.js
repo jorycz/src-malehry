@@ -38,6 +38,11 @@ function shuffle(items) {
   return result;
 }
 
+// Obrázky z minulé hry (previous) se hned neopakují
+function pickNew(count, previous) {
+  return shuffle(PICTURES.filter((picture) => !previous.includes(picture))).slice(0, count);
+}
+
 function createCard(picture, onTap) {
   const card = document.createElement('button');
   card.type = 'button';

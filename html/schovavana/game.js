@@ -9,9 +9,7 @@ let size = null;
 let pictures = [];
 
 function newGame() {
-  // Obrázky z minulé hry se hned neopakují
-  const unused = PICTURES.filter((picture) => !pictures.includes(picture));
-  pictures = shuffle(unused).slice(0, size[0] * size[1]);
+  pictures = pickNew(size[0] * size[1], pictures);
   const cards = pictures.map((picture) => createCard(picture, (card) => setOpen(card, !isOpen(card))));
   for (const card of cards) setOpen(card, true);
   showBoard(size, cards);

@@ -116,6 +116,22 @@ header {
   transform: rotateY(180deg);
 }
 
+/* Nová hra s jinými obrázky */
+#reset {
+  width: 84px;
+  height: 48px;
+  border-radius: 16px;
+  background: #cfe3d1;
+  font-size: 28px;
+  line-height: 1;
+}
+
+#reset:active { transform: scale(.95); }
+
+@media (max-width: 600px) {
+  #reset { width: 56px; }
+}
+
 /* Konec hry: <div id="win" hidden> s nápisem a tlačítkem #again */
 #win {
   position: fixed;
