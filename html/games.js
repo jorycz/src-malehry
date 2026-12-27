@@ -1,4 +1,5 @@
 // Seznam her na úvodní stránce. Nová hra = složka s index.html a jeden řádek zde.
 const GAMES = [
   { folder: 'pexeso', name: 'Pexeso', icon: '🐶', color: '#cfe0ea' },
+  { folder: 'schovavana', name: 'Schovávaná', icon: '🙈', color: '#e9dfc9' },
 ];

@@ -1,119 +1,8 @@
-body {
-  --header: 64px;
-  --pad: 14px;
-  --gap: 12px;
-  --height: 100vh;
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-/* Výška bez lišt prohlížeče na telefonu a tabletu */
-@supports (height: 100dvh) {
-  body { --height: 100dvh; }
-}
-
-@media (max-width: 600px), (max-height: 500px) {
-  body { --gap: 8px; --pad: 10px; }
-}
-
-header {
-  height: var(--header);
-  padding: 0 var(--pad);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-#sizes { display: flex; gap: 6px; }
-
-#sizes button {
-  height: 44px;
-  padding: 0 11px;
-  border-radius: 14px;
-  background: transparent;
-  color: #6d7277;
-  font-size: 16px;
-}
-
-#sizes button[aria-pressed="true"] {
-  background: #e0e1df;
-  color: var(--text);
-  font-weight: 700;
-}
-
-/* --long a --short nastavuje game.js. Delší strana mřížky je vždy podél delší strany displeje. */
-#board {
-  --cols: var(--long);
-  --rows: var(--short);
-  --tile: min(
-    (100vw - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols),
-    (var(--height) - var(--header) - 2 * var(--pad) - (var(--rows) - 1) * var(--gap)) / var(--rows)
-  );
-  height: calc(var(--height) - var(--header));
-  padding: var(--pad);
-  display: grid;
-  grid-template-columns: repeat(var(--cols), var(--tile));
-  grid-auto-rows: var(--tile);
-  gap: var(--gap);
-  place-content: center;
-}
-
-@media (orientation: portrait) {
-  #board { --cols: var(--short); --rows: var(--long); }
-}
-
-.card, .middle {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  background: none;
-}
-
 .middle {
   display: grid;
   place-items: center;
   font-size: calc(var(--tile) * .4);
   opacity: .45;
-}
-
-.inner {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transition: transform .45s;
-}
-
-.card.open .inner { transform: rotateY(180deg); }
-
-.face {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 16%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  box-shadow: 0 2px 5px rgb(0 0 0 / 14%);
-}
-
-.back { background: #9db7c6; }
-
-.back::after {
-  content: "";
-  width: 34%;
-  height: 34%;
-  border-radius: 50%;
-  background: #b4c9d5;
-}
-
-.front {
-  background: #fff;
-  /* Rozměry řádku podle písma s emoji, jinak obrázek není svisle uprostřed */
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: calc(var(--tile) * .66);
-  line-height: 1;
-  transform: rotateY(180deg);
 }
 
 /* 4px ven a 1px dovnitř, aby se rámečky sousedních dlaždic na telefonu nepřekrývaly */
@@ -151,8 +40,4 @@ header {
   background: #cfe3d1;
   font-size: 80px;
   line-height: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .inner { transition: none; }
 }

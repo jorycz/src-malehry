@@ -8,9 +8,13 @@ takže web funguje na vlastním serveru, na github.io v podsložce i po otevřen
 1. Vytvořit složku hry s `index.html`, např. `html/puzzle/index.html`. Společný vzhled a tlačítko domů jsou v `html/shared/style.css`, vzor je `html/pexeso/`.
 2. Přidat řádek do `html/games.js`. Dlaždice na úvodní stránce se vytvoří sama.
 
-## Pexeso
+## Hry s obrázky
 
-Velikosti, obrázky a délka pauzy jsou konstanty na začátku `html/pexeso/game.js`.
+Obrázky jsou emoji v seznamu `PICTURES` v `html/shared/cards.js`, společném pro všechny hry. Kartičky a mřížka jsou v `cards.js` a `cards.css` tamtéž.
+
+- **Pexeso**: velikosti a délka pauzy jsou konstanty na začátku `html/pexeso/game.js`.
+- **Schovávaná**: ťuknutí obrázek schová nebo ukáže, dítě hádá, který chybí. Tlačítko 🔄 začne znovu s jinými obrázky.
+  Velikosti jsou na začátku `html/schovavana/game.js`.
 
 ## Nasazení
 
