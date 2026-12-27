@@ -95,6 +95,7 @@ setupDrag({
   placed,
 });
 
+document.getElementById('reset').addEventListener('click', newGame);
 document.getElementById('again').addEventListener('click', newGame);
 new ResizeObserver(layout).observe(tray);
 
