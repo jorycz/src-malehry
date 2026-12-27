@@ -65,7 +65,8 @@ button {
   stroke-linejoin: round;
 }
 
-.has-fullscreen .home { margin-left: 54px; }
+/* Místo pro tlačítko celé obrazovky v liště. Mezery v liště jsou stejné, domeček je tak uprostřed mezi ním a resetem. */
+.has-fullscreen header::before { content: ""; width: 44px; }
 
 @media (max-width: 600px), (max-height: 500px) {
   .fullscreen { left: 10px; }
@@ -73,7 +74,7 @@ button {
 
 @media (max-width: 600px) {
   .home, .fullscreen { width: 40px; }
-  .has-fullscreen .home { margin-left: 45px; }
+  .has-fullscreen header::before { width: 40px; }
 }
 
 /* Stránka otevřená na celé obrazovce, viz fullscreen.js */
