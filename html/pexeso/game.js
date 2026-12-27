@@ -7,8 +7,13 @@ const DEFAULT_PAUSE = 4;
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
 const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
 
+// Barvy panáčků, jejich počet je nejvyšší počet hráčů. Zelená chybí, tou svítí hráč na tahu.
+const PLAYER_COLORS = ['#e5533d', '#3f8fd0', '#f2b632', '#7b4fb5', '#f08cc0'];
+
 const wait = document.getElementById('wait');
 const win = document.getElementById('win');
+const ask = document.getElementById('ask');
+const players = document.getElementById('players');
 
 let size = null;
 let pauseMs = DEFAULT_PAUSE * 1000;
@@ -17,13 +22,47 @@ let locked = false;
 let pairsLeft = 0;
 let timer = null;
 let waitAnimation = null;
+let active = 0;           // pořadí hráče na tahu
 
+// Nová hra začíná otázkou na počet hráčů, karty jsou pod ní už rozdané
+function askPlayers() {
+  newGame();
+  players.replaceChildren();
+  ask.hidden = false;
+}
+
+function startGame(count) {
+  players.replaceChildren(...PLAYER_COLORS.slice(0, count).map(createFigure));
+  setActive(0);
+  ask.hidden = true;
+}
+
+function setActive(index) {
+  active = index;
+  [...players.children].forEach((figure, i) => figure.classList.toggle('active', i === active));
+}
+
+function createFigure(color) {
+  const figure = document.createElement('span');
+  figure.className = 'figure';
+  figure.style.color = color;
+  figure.innerHTML = `<svg viewBox="0 0 100 120" aria-hidden="true">
+    <path d="M50 58v26M50 62L20 78M50 62l30 16M50 84l-17 27M50 84l17 27" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="50" cy="29" r="26" fill="currentColor"/>
+    <circle cx="41" cy="25" r="3.5" fill="#333"/><circle cx="59" cy="25" r="3.5" fill="#333"/>
+    <path d="M39 36q11 11 22 0" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`;
+  return figure;
+}
+
+// Rozdá karty a začne první hráč, počet hráčů zůstává
 function newGame() {
   clearTimeout(timer);
   if (waitAnimation) waitAnimation.cancel();
   turned = [];
   locked = false;
   win.hidden = true;
+  setActive(0);
 
   const [long, short] = size;
   const fields = long * short;
@@ -70,10 +109,22 @@ function finishRound() {
     for (const card of turned) setOpen(card, false);
     turned = [];
     locked = false;
+    // Kdo najde dvojici, hraje dál, jinak je na řadě další
+    setActive((active + 1) % players.children.length);
   }, pauseMs);
 }
 
-document.getElementById('again').addEventListener('click', newGame);
+for (let count = 1; count <= PLAYER_COLORS.length; count++) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `Počet hráčů: ${count}`);
+  button.append(...PLAYER_COLORS.slice(0, count).map(createFigure));
+  button.addEventListener('click', () => startGame(count));
+  document.getElementById('choices').append(button);
+}
+
+document.getElementById('reset').addEventListener('click', askPlayers);
+document.getElementById('again').addEventListener('click', askPlayers);
 
 // Rozehraná hra pokračuje, nové čekání platí od dalšího kola
 setupSizes('pexeso-pause', PAUSES.map((item) => [item]), ([seconds]) => {

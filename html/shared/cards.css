@@ -4,6 +4,9 @@ body {
   --pad: 14px;
   --gap: 12px;
   --height: 100vh;
+  /* Místo, které si hra vezme nad mřížkou a vlevo od ní */
+  --board-top: 0px;
+  --board-left: 0px;
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -66,10 +69,11 @@ header {
   --cols: var(--long);
   --rows: var(--short);
   --tile: min(
-    (100vw - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols),
-    (var(--height) - var(--header) - 2 * var(--pad) - (var(--rows) - 1) * var(--gap)) / var(--rows)
+    (100vw - var(--board-left) - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols),
+    (var(--height) - var(--header) - var(--board-top) - 2 * var(--pad) - (var(--rows) - 1) * var(--gap)) / var(--rows)
   );
-  height: calc(var(--height) - var(--header));
+  height: calc(var(--height) - var(--header) - var(--board-top));
+  margin-left: var(--board-left);
   padding: var(--pad);
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--tile));

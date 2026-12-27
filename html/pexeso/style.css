@@ -1,20 +1,131 @@
+/* Panáčci hráčů: na šířku sloupec vlevo od karet, na výšku řada nad nimi */
+body {
+  --figure: min(92px, (var(--height) - var(--header) - 2 * var(--pad)) / 5 - 30px);
+  --board-left: 124px;
+}
+
+#players {
+  position: fixed;
+  top: var(--header);
+  left: 0;
+  bottom: 0;
+  width: var(--board-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.figure svg { display: block; height: var(--figure); }
+
+#players .figure {
+  padding: 4px;
+  border-radius: 24px;
+  opacity: .6;
+}
+
+/* Zelená aura hráče na tahu */
+#players .figure.active {
+  opacity: 1;
+  background: #d9f5db;
+  box-shadow: 0 0 0 4px #35b44a, 0 0 16px 9px rgb(53 180 74 / 65%);
+}
+
+@media (orientation: portrait) {
+  body {
+    --figure: 84px;
+    --board-left: 0px;
+    --board-top: 122px;
+  }
+
+  #players {
+    position: static;
+    width: auto;
+    height: var(--board-top);
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  body { --figure: 48px; --board-top: 76px; }
+  #players { gap: 18px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  body { --figure: 38px; --board-left: 74px; }
+  #players { gap: 14px; }
+  #players .figure { padding: 2px 6px; border-radius: 14px; }
+  #players .figure.active { box-shadow: 0 0 0 3px #35b44a, 0 0 9px 5px rgb(53 180 74 / 65%); }
+}
+
+/* Otázka na počet hráčů, lišta zůstává přístupná kvůli volbě velikosti */
+#ask {
+  position: fixed;
+  inset: var(--header) 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: rgb(238 238 236 / 92%);
+}
+
+#ask[hidden] { display: none; }
+
+#ask p { margin: 0; font-size: clamp(28px, 6vw, 52px); font-weight: 700; }
+
+#choices {
+  --figure: 76px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: 860px;
+  padding: 0 var(--pad);
+}
+
+#choices button {
+  display: flex;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 14%);
+}
+
+#choices button:active { transform: scale(.97); }
+
+@media (max-width: 600px), (max-height: 500px) {
+  #ask { gap: 14px; }
+  #choices { --figure: 54px; gap: 10px; }
+  #choices button { padding: 12px 14px; border-radius: 18px; }
+}
+
 /* Na telefonu na výšku má lišta dva řádky, čekání a velikosti se vedle sebe nevejdou */
 @media (max-width: 600px) {
   body { --header: 96px; }
 
   header {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 44px auto 1fr;
+    column-gap: 12px;
     align-content: center;
+    align-items: center;
     justify-items: end;
   }
 
-  .home { grid-row: 1 / 3; justify-self: start; }
+  .home { grid-row: 1 / 3; }
+  #reset { height: 40px; }
+  #sizes { grid-column: 2 / 4; }
 }
 
 @media (min-width: 601px) and (max-width: 760px) {
-  #sizes { gap: 2px; }
-  #sizes button { padding: 0 5px; font-size: 14px; }
+  #reset { width: 56px; }
+  .sizes { gap: 2px; }
+  .sizes button { padding: 0 5px; font-size: 14px; }
+  #pause button { padding: 0 9px; }
 }
 
 .middle {

@@ -13,14 +13,20 @@
 <body>
   <header>
     <a class="home" href="../index.html" aria-label="Domů">🏠</a>
+    <button id="reset" type="button" aria-label="Nová hra">🔄</button>
     <div class="option">
       <span>Čekání</span>
       <div id="pause" class="sizes" role="group" aria-label="Čekání po dvou různých obrázcích v sekundách"></div>
     </div>
     <div id="sizes" class="sizes" role="group" aria-label="Počet dlaždic"></div>
   </header>
+  <div id="players"></div>
   <main id="board"></main>
   <div id="wait" aria-hidden="true"></div>
+  <div id="ask">
+    <p>Kolik hráčů?</p>
+    <div id="choices"></div>
+  </div>
   <div id="win" hidden>
     <p>Hurá! 🎉</p>
     <button id="again" type="button" aria-label="Hrát znovu">🔄</button>
