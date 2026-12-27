@@ -43,3 +43,43 @@ function animateResult(box) {
     { duration: 250, easing: 'ease-out' },
   );
 }
+
+const keys = document.getElementById('keys');
+
+// Číslice a mazání v #keys, tlačítko #equals a totéž na klávesnici počítače
+function createKeys({ press, erase, equals }) {
+  const createKey = (label, onPress) => {
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.setAttribute('aria-label', label);
+    key.addEventListener('click', onPress);
+    keys.append(key);
+    return key;
+  };
+
+  for (const digit of '1234567890') {
+    const key = createKey(digit, () => press(digit));
+    key.dataset.digit = digit;
+    key.textContent = digit;
+  }
+  const eraseKey = createKey('Smazat číslici', erase);
+  eraseKey.id = 'erase';
+  // Znak ⌫ v některých písmech chybí
+  eraseKey.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H21v14H8.5L2.5 12ZM11.5 9l6 6M17.5 9l-6 6"/></svg>';
+
+  document.getElementById('equals').addEventListener('click', equals);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (/^[0-9]$/.test(event.key)) press(event.key);
+    else if (event.key === 'Backspace') erase();
+    // Enter na označeném tlačítku ho zmáčkne sám
+    else if (event.key === '=' || (event.key === 'Enter' && !event.target.closest('button, a'))) equals();
+  });
+}
+
+function enableDigits(allowed) {
+  for (const key of keys.children) {
+    if (key.dataset.digit) key.disabled = !allowed(key.dataset.digit);
+  }
+}

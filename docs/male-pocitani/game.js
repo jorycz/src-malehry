@@ -23,7 +23,6 @@ const example = document.getElementById('example');
 const fields = [...document.querySelectorAll('.field')];
 const sign = document.getElementById('sign');
 const resultBox = document.getElementById('result');
-const keys = document.getElementById('keys');
 
 let operation = OPERATIONS[0];
 let picture = shuffle(COUNTED)[0];
@@ -117,10 +116,7 @@ function render() {
   });
   show(resultBox, result);
 
-  for (const key of keys.children) {
-    const { digit } = key.dataset;
-    if (digit) key.disabled = active !== null && !fits(active, typed(digit));
-  }
+  enableDigits((digit) => active === null || fits(active, typed(digit)));
 }
 
 function show(box, number) {
@@ -166,35 +162,10 @@ function showPictures(box, count, rest) {
   }
 }
 
-function createKey(text, label, onPress) {
-  const key = document.createElement('button');
-  key.type = 'button';
-  key.textContent = text;
-  key.setAttribute('aria-label', label);
-  key.addEventListener('click', onPress);
-  keys.append(key);
-  return key;
-}
-
-for (const digit of '1234567890') {
-  createKey(digit, digit, () => press(digit)).dataset.digit = digit;
-}
-const eraseKey = createKey('', 'Smazat číslici', erase);
-eraseKey.id = 'erase';
-// Znak ⌫ v některých písmech chybí
-eraseKey.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H21v14H8.5L2.5 12ZM11.5 9l6 6M17.5 9l-6 6"/></svg>';
+createKeys({ press, erase, equals: showResult });
 
 fields.forEach((field, index) => field.addEventListener('click', () => selectField(index)));
-document.getElementById('equals').addEventListener('click', showResult);
 document.getElementById('reset').addEventListener('click', newExample);
-
-document.addEventListener('keydown', (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
-  if (/^[0-9]$/.test(event.key)) press(event.key);
-  else if (event.key === 'Backspace') erase();
-  // Enter na označeném tlačítku ho zmáčkne sám
-  else if (event.key === '=' || (event.key === 'Enter' && !event.target.closest('button, a'))) showResult();
-});
 
 // Zadaná čísla po změně operace zůstanou, výsledek je potřeba znovu spočítat
 setupSizes('male-pocitani-operation', OPERATIONS.map((item) => [item]), ([selected]) => {

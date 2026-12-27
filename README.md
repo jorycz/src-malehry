@@ -22,8 +22,8 @@ Obrázky jsou emoji v seznamu `PICTURES` v `docs/shared/cards.js`, společném p
   Velikosti jsou v `SCALES` na začátku `docs/velikosti/game.js`.
 - **Malé Počítání**: dítě označí pole, vyťuká číslo, pak druhé a `=` ukáže výsledek. Všechno jsou obrázky zvířat, ovoce a zeleniny.
   Obrázky jsou v `COUNTED` a nejvyšší počty v `LIMITS` na začátku `docs/male-pocitani/game.js`.
-- **Velké Počítání**: hra vymyslí příklad s čísly a `=` ukáže výsledek, nový příklad dá 🔄. Rozsahy čísel pro tři obtížnosti
-  jsou v `LEVELS` na začátku `docs/velke-pocitani/game.js`.
+- **Velké Počítání**: hra vymyslí příklad s čísly, dítě vyťuká výsledek a správný zezelená. `=` výsledek prozradí, nový příklad dá 🔄.
+  Rozsahy čísel pro tři obtížnosti jsou v `LEVELS` na začátku `docs/velke-pocitani/game.js`.
 
 Společné pro obě počítání je `docs/shared/counting.js` a `counting.css`.
 Přetahování obrázků (Třídění, Velikosti) je v `docs/shared/drag.js` a `drag.css`.
