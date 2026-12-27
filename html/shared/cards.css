@@ -48,6 +48,19 @@ header {
   .sizes button { padding: 0 4px; border-radius: 10px; font-size: 13px; }
 }
 
+/* Popsaná skupina tlačítek, když jich má hra víc */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6d7277;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .option { gap: 2px; font-size: 11px; }
+}
+
 /* --long a --short nastavuje showBoard v cards.js. Delší strana mřížky je vždy podél delší strany displeje. */
 #board {
   --cols: var(--long);

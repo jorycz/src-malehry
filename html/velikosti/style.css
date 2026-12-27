@@ -1,15 +1,3 @@
-.option {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #6d7277;
-  font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .option { gap: 2px; font-size: 11px; }
-}
-
 /* --steps (počet velikostí), --tile a uspořádání (vedle sebe, nebo pod sebou) počítá layout v game.js */
 main {
   height: calc(var(--height) - var(--header));

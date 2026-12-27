@@ -1,7 +1,8 @@
 'use strict';
 
-// Po odkrytí dvou různých obrázků nejde tuto dobu odkrýt další, pak se otočí zpět. Po nalezené dvojici se nečeká.
-const PAUSE_MS = 4000;
+// Po odkrytí dvou různých obrázků nejde tolik sekund odkrýt další, pak se otočí zpět. Po nalezené dvojici se nečeká.
+const PAUSES = [1, 2, 3, 4];
+const DEFAULT_PAUSE = 4;
 
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
 const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
@@ -10,6 +11,7 @@ const wait = document.getElementById('wait');
 const win = document.getElementById('win');
 
 let size = null;
+let pauseMs = DEFAULT_PAUSE * 1000;
 let turned = [];      // dlaždice odkryté v tomto kole
 let locked = false;
 let pairsLeft = 0;
@@ -63,15 +65,20 @@ function finishRound() {
   }
 
   locked = true;
-  waitAnimation = wait.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], PAUSE_MS);
+  waitAnimation = wait.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], pauseMs);
   timer = setTimeout(() => {
     for (const card of turned) setOpen(card, false);
     turned = [];
     locked = false;
-  }, PAUSE_MS);
+  }, pauseMs);
 }
 
 document.getElementById('again').addEventListener('click', newGame);
+
+// Rozehraná hra pokračuje, nové čekání platí od dalšího kola
+setupSizes('pexeso-pause', PAUSES.map((item) => [item]), ([seconds]) => {
+  pauseMs = seconds * 1000;
+}, { container: document.getElementById('pause'), initial: [DEFAULT_PAUSE] });
 
 setupSizes('pexeso', SIZES, (selected) => {
   size = selected;

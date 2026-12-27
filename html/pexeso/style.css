@@ -1,3 +1,22 @@
+/* Na telefonu na výšku má lišta dva řádky, čekání a velikosti se vedle sebe nevejdou */
+@media (max-width: 600px) {
+  body { --header: 96px; }
+
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    justify-items: end;
+  }
+
+  .home { grid-row: 1 / 3; justify-self: start; }
+}
+
+@media (min-width: 601px) and (max-width: 760px) {
+  #sizes { gap: 2px; }
+  #sizes button { padding: 0 5px; font-size: 14px; }
+}
+
 .middle {
   display: grid;
   place-items: center;
