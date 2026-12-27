@@ -1,13 +1,15 @@
 'use strict';
 
-// Dítě označí pole, vyťuká číslo, totéž u druhého a po ťuknutí na = se ukáže výsledek.
+// Dítě označí pole, vyťuká číslo, totéž u druhého a po ťuknutí na = se ukáže výsledek. Místo čísel jsou v polích obrázky.
 
-const PICTURE_MODE = '🍎';
-const MODES = [PICTURE_MODE, '123'];
+// Zvířata, ovoce a zelenina. Chybí třešně a hrozno, na jednom obrázku je jich víc a pletlo by to počítání.
+const COUNTED = [
+  ...PICTURE_GROUPS.animals,
+  '🍎', '🍌', '🍓', '🍉', '🍍', '🍐', '🍋', '🥕', '🌽', '🥦',
+];
 
-// V režimu obrázků nejvyšší první a druhé číslo a výsledek, aby se obrázky vešly a daly spočítat.
-// V režimu čísel žádné omezení není, počítá se s BigInt.
-const PICTURE_LIMITS = {
+// Nejvyšší první a druhé číslo a výsledek, aby se obrázky vešly a daly spočítat
+const LIMITS = {
   '+': { first: 10, second: 10, result: 20 },
   '−': { first: 20, second: 20, result: 20 },
   '×': { first: 10, second: 10, result: 30 },
@@ -16,9 +18,6 @@ const PICTURE_LIMITS = {
 
 const MAX_TILE = 110;
 const MAX_FONT = 150;
-// Pod touto velikostí se dlouhé číslo zalomí do více řádků, místo aby se dál zmenšovalo
-const WRAP_FONT = 30;
-const MIN_FONT = 12;
 
 const example = document.getElementById('example');
 const fields = [...document.querySelectorAll('.field')];
@@ -26,35 +25,24 @@ const sign = document.getElementById('sign');
 const resultBox = document.getElementById('result');
 const keys = document.getElementById('keys');
 
-let mode = MODES[0];
-let operation = '+';
-let pictures = pickNew(1, []);
+let operation = OPERATIONS[0];
+let picture = shuffle(COUNTED)[0];
 let values = ['', '']; // napsané číslice, '' je prázdné pole
 let active = 0;
 let fresh = true; // další číslice začne v poli nové číslo
 let result = null;
 
-const withPictures = () => mode === PICTURE_MODE;
-
-function calculate(a, b) {
-  if (operation === '+') return { value: a + b };
-  if (operation === '−') return { value: a - b };
-  if (operation === '×') return { value: a * b };
-  if (b === 0n) return { note: 'Nulou dělit nejde' };
-  return { value: a / b, rest: a % b };
-}
-
 function fits(index, text) {
-  if (!withPictures() || text === '') return true;
-  const limits = PICTURE_LIMITS[operation];
-  if (BigInt(text) > (index === 0 ? limits.first : limits.second)) return false;
+  if (text === '') return true;
+  const limits = LIMITS[operation];
+  if (Number(text) > (index === 0 ? limits.first : limits.second)) return false;
   // Druhé číslo závisí na prvním. První na druhém ne, při psaní 15 by jinak neprošla ani jednička.
   if (index === 0 || values[0] === '') return true;
-  const { value } = calculate(BigInt(values[0]), BigInt(text));
-  return value === undefined || (value >= 0n && value <= limits.result);
+  const { value } = calculate(operation, Number(values[0]), Number(text));
+  return value === undefined || (value >= 0 && value <= limits.result);
 }
 
-// Po změně prvního čísla, režimu nebo operace už číslo nemusí vyhovovat
+// Po změně prvního čísla nebo operace už číslo nemusí vyhovovat
 function dropUnfit() {
   for (const index of [0, 1]) {
     if (!fits(index, values[index])) values[index] = '';
@@ -62,7 +50,7 @@ function dropUnfit() {
 }
 
 function newExample() {
-  pictures = pickNew(1, pictures);
+  picture = shuffle(COUNTED.filter((item) => item !== picture))[0];
   values = ['', ''];
   active = 0;
   fresh = true;
@@ -112,10 +100,10 @@ function showResult() {
     fields[empty].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], 300);
     return;
   }
-  result = calculate(...values.map(BigInt));
+  result = calculate(operation, ...values.map(Number));
   active = null;
   render();
-  resultBox.firstChild.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 250, easing: 'ease-out' });
+  animateResult(resultBox);
 }
 
 function render() {
@@ -125,7 +113,7 @@ function render() {
     field.classList.toggle('active', index === active);
     field.setAttribute('aria-pressed', String(index === active));
     field.setAttribute('aria-label', `${index + 1}. číslo: ${text || 'prázdné'}`);
-    show(field, text === '' ? null : { value: BigInt(text) });
+    show(field, text === '' ? null : { value: Number(text) });
   });
   show(resultBox, result);
 
@@ -136,68 +124,14 @@ function render() {
 }
 
 function show(box, number) {
-  if (!number) {
-    box.replaceChildren();
-    return;
-  }
-  const content = document.createElement('div');
-  content.className = 'content';
-  box.replaceChildren(content);
-  const { value, rest, note } = number;
-  if (note) {
-    content.textContent = note;
-    fitText(box, content, 40);
-  } else if (withPictures()) {
-    showPictures(box, content, Number(value), Number(rest || 0));
-  } else {
-    content.textContent = format(value);
-    if (rest) content.append(createRest(format(rest)));
-    fitText(box, content, MAX_FONT);
-  }
-}
-
-// Trojice číslic odděluje obyčejná mezera, aby se dlouhé číslo zalomilo mezi nimi
-const format = (value) => value.toLocaleString('cs-CZ').replace('-', '−').replace(/\s/g, ' ');
-
-function createRest(text) {
-  const rest = document.createElement('div');
-  rest.className = 'rest';
-  rest.textContent = 'zbytek ' + text;
-  return rest;
-}
-
-function innerSize(box) {
-  const style = getComputedStyle(box);
-  return {
-    width: box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
-    height: box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom),
-  };
-}
-
-// Největší písmo, se kterým se číslo vejde. Opravdu dlouhé číslo jde v poli posouvat.
-function fitText(box, content, maxFont) {
-  const { width, height } = innerSize(box);
-  const tooBig = () => content.offsetWidth > width || content.offsetHeight > height;
-  let font = maxFont;
-  content.style.fontSize = font + 'px';
-  while (font > WRAP_FONT && tooBig()) {
-    font = Math.max(WRAP_FONT, font * .93);
-    content.style.fontSize = font + 'px';
-  }
-  if (!tooBig()) return;
-  content.classList.add('wrap');
-  while (font > MIN_FONT && tooBig()) {
-    font--;
-    content.style.fontSize = font + 'px';
-  }
+  if (!number) box.replaceChildren();
+  else if (number.note) showText(box, number.note, 40);
+  else showPictures(box, number.value, number.rest || 0);
 }
 
 // Víc než 4 obrázky jsou v řadách po 5 nebo 10, aby se dobře počítaly
-function showPictures(box, content, count, rest) {
-  if (count === 0) {
-    content.textContent = '0';
-    fitText(box, content, rest ? 60 : MAX_FONT);
-  }
+function showPictures(box, count, rest) {
+  const content = showText(box, count ? '' : '0', rest ? 60 : MAX_FONT);
   const { width, height } = innerSize(box);
   const gap = 4;
   const groups = [count, rest].filter((size) => size > 0);
@@ -217,14 +151,19 @@ function showPictures(box, content, count, rest) {
     group.style.setProperty('--tile', Math.floor(best.tile) + 'px');
     group.style.gridTemplateColumns = `repeat(${Math.min(best.columns, size)}, var(--tile))`;
     for (let i = 0; i < size; i++) {
-      const picture = document.createElement('span');
-      picture.textContent = pictures[0];
-      group.append(picture);
+      const item = document.createElement('span');
+      item.textContent = picture;
+      group.append(item);
     }
     return group;
   };
   if (count) content.append(createGroup(count));
-  if (rest) content.append(createRest(''), createGroup(rest));
+  if (rest) {
+    const label = document.createElement('div');
+    label.className = 'rest';
+    label.textContent = 'zbytek';
+    content.append(label, createGroup(rest));
+  }
 }
 
 function createKey(text, label, onPress) {
@@ -257,21 +196,11 @@ document.addEventListener('keydown', (event) => {
   else if (event.key === '=' || (event.key === 'Enter' && !event.target.closest('button, a'))) showResult();
 });
 
-// Zadaná čísla po změně zůstanou, výsledek je potřeba znovu spočítat
-function changed() {
-  result = null;
-  if (active === null) active = 0;
-  selectField(active);
-}
-
-setupSizes('pocitani-mode', MODES.map((item) => [item]), ([selected]) => {
-  mode = selected;
-  changed();
-}, { container: document.getElementById('mode') });
-
-setupSizes('pocitani-operation', Object.keys(PICTURE_LIMITS).map((item) => [item]), ([selected]) => {
+// Zadaná čísla po změně operace zůstanou, výsledek je potřeba znovu spočítat
+setupSizes('male-pocitani-operation', OPERATIONS.map((item) => [item]), ([selected]) => {
   operation = selected;
-  changed();
+  result = null;
+  selectField(active === null ? 0 : active);
 }, { container: document.getElementById('operation') });
 
 new ResizeObserver(render).observe(example);

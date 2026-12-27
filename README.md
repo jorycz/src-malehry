@@ -20,9 +20,12 @@ Obrázky jsou emoji v seznamu `PICTURES` v `docs/shared/cards.js`, společném p
   `docs/trideni/game.js`. Nové místo = skupina v `PICTURE_GROUPS`, obrázek `docs/trideni/<místo>.svg` a řádek v `PLACES`.
 - **Velikosti**: dítě seřadí 3 až 5 velikostí stejného obrázku zleva od nejmenší po největší. Řad může být víc, každá má jiný obrázek.
   Velikosti jsou v `SCALES` na začátku `docs/velikosti/game.js`.
-- **Počítání**: pro starší děti. Dítě označí pole, vyťuká číslo, pak druhé a `=` ukáže výsledek. Počítá se s obrázky nebo s čísly.
-  Čísla omezená nejsou, nejvyšší počty obrázků jsou v `PICTURE_LIMITS` na začátku `docs/pocitani/game.js`.
+- **Malé Počítání**: dítě označí pole, vyťuká číslo, pak druhé a `=` ukáže výsledek. Všechno jsou obrázky zvířat, ovoce a zeleniny.
+  Obrázky jsou v `COUNTED` a nejvyšší počty v `LIMITS` na začátku `docs/male-pocitani/game.js`.
+- **Velké Počítání**: hra vymyslí příklad s čísly a `=` ukáže výsledek, nový příklad dá 🔄. Rozsahy čísel pro tři obtížnosti
+  jsou v `LEVELS` na začátku `docs/velke-pocitani/game.js`.
 
+Společné pro obě počítání je `docs/shared/counting.js` a `counting.css`.
 Přetahování obrázků (Třídění, Velikosti) je v `docs/shared/drag.js` a `drag.css`.
 
 ## Nasazení

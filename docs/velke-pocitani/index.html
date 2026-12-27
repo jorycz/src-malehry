@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Velké Počítání</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/cards.css">
+  <link rel="stylesheet" href="../shared/counting.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="../index.html" aria-label="Domů">🏠</a>
+    <button id="reset" type="button" aria-label="Nový příklad">🔄</button>
+    <div class="option">
+      <span>Obtížnost</span>
+      <div id="level" class="sizes" role="group" aria-label="Obtížnost"></div>
+    </div>
+    <div id="operation" class="sizes" role="group" aria-label="Sčítání, odčítání, násobení, dělení"></div>
+  </header>
+  <main>
+    <div id="example">
+      <div class="field"></div>
+      <span id="sign"></span>
+      <div class="field"></div>
+      <button id="equals" type="button" aria-label="Rovná se">=</button>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </main>
+  <script src="../shared/fullscreen.js"></script>
+  <script src="../shared/cards.js"></script>
+  <script src="../shared/counting.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+/* Příklad se dvěma poli a výsledkem, společné pro Malé a Velké počítání */
 main {
   height: calc(var(--height) - var(--header));
   padding: var(--pad);
@@ -7,7 +8,6 @@ main {
   gap: var(--pad);
 }
 
-#mode button { font-size: 20px; }
 #operation button { min-width: 44px; font-size: 28px; line-height: 1; }
 
 #example {
@@ -51,7 +51,7 @@ main {
   background: #cfe3d1;
 }
 
-#equals:active, #keys button:active { transform: scale(.95); }
+#equals:active { transform: scale(.95); }
 
 .content {
   width: max-content;
@@ -59,73 +59,6 @@ main {
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
-}
-
-.content.wrap {
-  width: auto;
-  max-height: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  overflow-y: auto;
-  touch-action: pan-y;
-}
-
-.rest { font-size: max(.35em, 16px); color: #6d7277; }
-
-.pictures {
-  display: grid;
-  justify-content: center;
-  gap: 4px;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: calc(var(--tile) * .78);
-  line-height: 1;
-}
-
-.pictures span {
-  width: var(--tile);
-  height: var(--tile);
-  display: grid;
-  place-items: center;
-}
-
-.rest ~ .pictures { opacity: .6; }
-.content:has(.pictures) .rest { height: 26px; font-size: 18px; }
-
-#keys {
-  width: min(100%, 720px);
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--gap);
-}
-
-#keys button {
-  height: clamp(44px, 10vh, 84px);
-  padding: 0;
-  border-radius: 20px;
-  background: #cddde6;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-#keys button:disabled { opacity: .3; cursor: default; }
-
-#keys #erase {
-  grid-area: 1 / 6 / 3 / 7;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background: #e0e1df;
-}
-
-#erase svg {
-  width: 44px;
-  max-width: 70%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* Na výšku je výsledek pod příkladem */
@@ -143,7 +76,6 @@ main {
   #sign { min-width: 28px; }
   #equals { height: 56px; border-radius: 18px; }
   .field, #result { padding: 8px; border-radius: 18px; }
-  #keys button { border-radius: 14px; font-size: 28px; }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
@@ -151,6 +83,5 @@ main {
 }
 
 @media (max-width: 600px) {
-  #mode button { font-size: 16px; padding: 0 5px; }
   #operation button { min-width: 27px; font-size: 22px; }
 }
