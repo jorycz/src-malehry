@@ -1,6 +1,6 @@
 'use strict';
 
-// Po odkrytí druhého obrázku nejde tuto dobu odkrýt další. Pak se různé obrázky otočí zpět, nalezená dvojice zůstane.
+// Po odkrytí dvou různých obrázků nejde tuto dobu odkrýt další, pak se otočí zpět. Po nalezené dvojici se nečeká.
 const PAUSE_MS = 4000;
 
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
@@ -49,25 +49,23 @@ function turn(card) {
 }
 
 function finishRound() {
-  locked = true;
   const [first, second] = turned;
-  const match = first.dataset.picture === second.dataset.picture;
 
-  if (match) {
+  if (first.dataset.picture === second.dataset.picture) {
+    turned = [];
     first.classList.add('found');
     second.classList.add('found');
     pairsLeft--;
     if (pairsLeft === 0) {
       timer = setTimeout(() => { win.hidden = false; }, 1200);
-      return;
     }
+    return;
   }
 
+  locked = true;
   waitAnimation = wait.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], PAUSE_MS);
   timer = setTimeout(() => {
-    if (!match) {
-      for (const card of turned) setOpen(card, false);
-    }
+    for (const card of turned) setOpen(card, false);
     turned = [];
     locked = false;
   }, PAUSE_MS);

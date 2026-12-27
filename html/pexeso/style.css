@@ -8,13 +8,13 @@
 /* 4px ven a 1px dovnitř, aby se rámečky sousedních dlaždic na telefonu nepřekrývaly */
 .card.found .front { box-shadow: 0 0 0 4px #84c18d, inset 0 0 0 1px #84c18d; }
 
-/* Tenký proužek, který ukazuje zbývající čas do dalšího kola */
+/* Proužek, který ukazuje zbývající čas do dalšího kola */
 #wait {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 6px;
-  background: #b9c6ce;
+  height: 10px;
+  background: #5b8fab;
   transform: scaleX(0);
 }
