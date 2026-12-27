@@ -3,7 +3,7 @@
 // Všechny obrázky jsou vidět, ťuknutí obrázek schová a další ťuknutí ho zase ukáže. Dítě hádá, co se schovalo.
 
 // Delší a kratší strana mřížky, první je výchozí
-const SIZES = [[3, 2], [4, 3], [5, 3], [5, 4]];
+const SIZES = [[3, 2], [4, 3], [5, 3], [5, 4], [6, 4], [6, 5], [8, 5]];
 
 let size = null;
 let pictures = [];

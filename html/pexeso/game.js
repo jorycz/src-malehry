@@ -4,7 +4,7 @@
 const PAUSE_MS = 4000;
 
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
-const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5]];
+const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
 
 const wait = document.getElementById('wait');
 const win = document.getElementById('win');

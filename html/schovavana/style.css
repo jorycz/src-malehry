@@ -8,3 +8,7 @@
 }
 
 #reset:active { transform: scale(.95); }
+
+@media (max-width: 600px) {
+  #reset { width: 56px; }
+}

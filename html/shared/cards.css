@@ -42,6 +42,12 @@ header {
   font-weight: 700;
 }
 
+/* Na telefonu se jinak všechny velikosti nevejdou vedle sebe */
+@media (max-width: 600px) {
+  #sizes { gap: 0; }
+  #sizes button { padding: 0 4px; border-radius: 10px; font-size: 13px; }
+}
+
 /* --long a --short nastavuje showBoard v cards.js. Delší strana mřížky je vždy podél delší strany displeje. */
 #board {
   --cols: var(--long);
