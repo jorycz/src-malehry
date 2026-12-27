@@ -25,10 +25,10 @@ body {
   opacity: .6;
 }
 
-/* Zelená aura hráče na tahu */
+/* Zelená aura hráče na tahu, uvnitř je bílá, aby v ní nesplýval zelený panáček */
 #players .figure.active {
   opacity: 1;
-  background: #d9f5db;
+  background: #fff;
   box-shadow: 0 0 0 4px #35b44a, 0 0 16px 9px rgb(53 180 74 / 65%);
 }
 

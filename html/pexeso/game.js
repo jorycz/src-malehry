@@ -7,8 +7,8 @@ const DEFAULT_PAUSE = 4;
 // Delší a kratší strana mřížky, první je výchozí. Při lichém počtu polí je uprostřed hvězdička místo dlaždice.
 const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
 
-// Barvy panáčků, jejich počet je nejvyšší počet hráčů. Zelená chybí, tou svítí hráč na tahu.
-const PLAYER_COLORS = ['#e5533d', '#3f8fd0', '#f2b632', '#7b4fb5', '#f08cc0'];
+// Barvy panáčků, jejich počet je nejvyšší počet hráčů
+const PLAYER_COLORS = ['#e5533d', '#3f8fd0', '#f2b632', '#2f9e44', '#f08cc0'];
 
 const wait = document.getElementById('wait');
 const win = document.getElementById('win');
