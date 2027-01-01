@@ -22,8 +22,8 @@ const tapSound = (() => {
     gain.gain.exponentialRampToValueAtTime(.001, end);
     gain.connect(context.destination);
     const oscillator = context.createOscillator();
-    oscillator.frequency.setValueAtTime(190, start);
-    oscillator.frequency.exponentialRampToValueAtTime(80, end);
+    oscillator.frequency.setValueAtTime(280, start);
+    oscillator.frequency.exponentialRampToValueAtTime(130, end);
     oscillator.connect(gain);
     oscillator.start(start);
     oscillator.stop(end);
