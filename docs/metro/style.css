@@ -97,3 +97,27 @@ body { --line: #00a562; }
   #arrival { width: min(70vw, 300px); }
   .sign { font-size: 22px; }
 }
+
+/* Devět velikostí potřebuje víc místa, aby tlačítka vlevo nebyla nalepená na sobě */
+header { column-gap: 12px; }
+
+@media (orientation: landscape) and (min-width: 901px) and (min-height: 501px) and (any-pointer: coarse) {
+  #reset { width: min(110px, 9vw); }
+  .sizes { gap: 0; }
+  .sizes button { padding: 0 .8vw; font-size: min(30px, 2.5vw); }
+}
+
+/* Na telefonu na výšku se devět velikostí vedle tlačítek nevejde, jsou proto na druhém řádku */
+@media (max-width: 600px) {
+  body { --header: 102px; }
+
+  header {
+    flex-wrap: wrap;
+    align-content: start;
+    padding-top: 10px;
+    row-gap: 4px;
+  }
+
+  #sizes { width: 100%; justify-content: space-between; }
+  .has-fullscreen #reset { margin-right: auto; margin-left: auto; }
+}

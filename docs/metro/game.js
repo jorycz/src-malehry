@@ -3,8 +3,8 @@
 // Dítě ťukáním otáčí dlaždice, dokud tunel nevede od metra až do stanice. Napojená část tunelu se rozsvítí.
 // Vymýšlení tunelu s jedinou správnou cestou je v puzzle.js. Na výšku se celé pole překlopí, metro pak jede shora dolů.
 
-// Delší a kratší strana pole, první je výchozí. Stejné velikosti jako u pexesa.
-const SIZES = [[5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
+// Delší a kratší strana pole, první je výchozí. Velikosti jako u pexesa a navíc nejmenší 3×2.
+const SIZES = [[3, 2], [5, 3], [5, 4], [6, 4], [6, 5], [8, 5], [8, 6], [9, 6], [10, 6]];
 
 // Trasy pražského metra. Zatím jen A, přibude žlutá B a červená C.
 const LINES = {
@@ -18,6 +18,10 @@ const LINES = {
   },
 };
 const line = LINES.A;
+
+// Gong před hlášením o zavírání dveří a zabrzdění po jízdě v milisekundách
+const GONG = 1500;
+const HALT = 1300;
 
 // Délka jízdy v milisekundách na jedno políčko a její meze
 const RIDE = { cell: 260, min: 2200, max: 6500 };
@@ -97,6 +101,7 @@ function newGame() {
   clearTimeout(timer);
   if (ride) ride.cancel();
   ride = null;
+  sound.stop();
   riding = false;
   win.hidden = true;
 
@@ -190,8 +195,14 @@ function rotate(cell) {
   if (light()) {
     riding = true;
     // Nejdřív se dotočí poslední dlaždice
-    timer = setTimeout(drive, 500);
+    timer = setTimeout(depart, 500);
   }
+}
+
+// Před odjezdem zazní gong a hlášení, metro se rozjede až po něm
+function depart() {
+  sound.gong();
+  timer = setTimeout(() => sound.announce(drive), GONG);
 }
 
 // Body, kterými metro projede: střed depa, hrany mezi dlaždicemi, zatáčky obloukem a střed stanice
@@ -242,7 +253,8 @@ function drive() {
   const cellCount = connected().cells.length + 1;
   const duration = Math.min(RIDE.max, Math.max(RIDE.min, cellCount * RIDE.cell));
   ride = train.animate(frames, { duration, easing: 'ease-in-out', fill: 'forwards' });
-  ride.onfinish = () => { timer = setTimeout(arrive, 700); };
+  sound.ride(duration / 1000);
+  ride.onfinish = () => { timer = setTimeout(arrive, HALT); };
 }
 
 function arrive() {
@@ -258,6 +270,7 @@ portrait.addEventListener('change', () => {
   clearTimeout(timer);
   if (ride) ride.cancel();
   ride = null;
+  sound.stop();
   const train = document.getElementById('train');
   if (train) train.remove();
   draw();
