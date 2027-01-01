@@ -1,7 +1,8 @@
 'use strict';
 
 // Zvuky jízdy. Gong, jízda a zastavení se skládají v prohlížeči (Web Audio). Hlášení „Ukončete výstup a nástup,
-// dveře se zavírají“ je doors.mp3, namluvila ho počítačová řeč Piper (hlas cs_CZ-jirka-medium), není to nahrávka z metra.
+// dveře se zavírají“ je doors.mp3, výřez z nahrávky z pražského metra (autor Elya, licence CC0):
+// https://commons.wikimedia.org/wiki/File:Metro_Prague_Praha_Prag_–_Ukončete,_prosím,_výstup_a_nástup,_dveře_se_zavírají.ogg
 const sound = (() => {
   const Context = window.AudioContext || window.webkitAudioContext;
   const context = Context ? new Context() : null;
@@ -89,7 +90,7 @@ const sound = (() => {
     doors.muted = false;
     doors.currentTime = 0;
     doors.onended = finish;
-    // Hlášení trvá 4,4 s
+    // Hlášení trvá 4,2 s
     watchdog = setTimeout(finish, 6000);
     doors.play().catch((error) => {
       // AbortError znamená, že hlášení zastavilo stop()
