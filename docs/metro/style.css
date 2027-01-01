@@ -1,0 +1,99 @@
+body { --line: #00a562; }
+
+/* Pole: na šířku má o dva sloupce víc, vlevo stojí metro a vpravo je stanice. Na výšku jsou to řádky nahoře a dole.
+   --across a --down nastavuje game.js */
+#field {
+  --space: 3px;
+  --tile: min(
+    (100vw - 2 * var(--pad) - (var(--across) - 1) * var(--space)) / var(--across),
+    (var(--height) - var(--header) - 2 * var(--pad) - (var(--down) - 1) * var(--space)) / var(--down)
+  );
+  height: calc(var(--height) - var(--header));
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(var(--across), var(--tile));
+  grid-template-rows: repeat(var(--down), var(--tile));
+  gap: var(--space);
+  place-content: center;
+}
+
+.tile, .end {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 12%;
+}
+
+.tile {
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 14%);
+}
+
+.tile svg, .end svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.tile svg { transition: transform .25s; }
+
+/* Tunel: zelené stěny trasy, uvnitř koleje. Napojený tunel je sytě zelený a rozsvícený. */
+.wall { stroke: #a5d3bb; stroke-width: 52; }
+.inside { stroke: #d4d6d3; stroke-width: 34; }
+.rails { stroke: #8d9296; stroke-width: 18; }
+.gap { stroke: #d4d6d3; stroke-width: 11; }
+
+.lit .wall, .end .wall { stroke: var(--line); }
+.lit .inside, .lit .gap, .end .inside, .end .gap { stroke: #ffefa3; }
+.lit .rails, .end .rails { stroke: #6b5f3a; }
+
+.end img {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+}
+
+.end.empty img { visibility: hidden; }
+
+/* Stanice svítí, až do ní vede celý tunel */
+.end.lit img { filter: drop-shadow(0 0 8px #ffd83d); }
+
+#train {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Konec: cedule se jménem stanice a přijíždějící vůz */
+#win { gap: clamp(10px, 3vh, 28px); overflow: hidden; }
+
+.sign {
+  padding: .25em .9em;
+  border-radius: 14px;
+  background: var(--line);
+  color: #fff;
+  font-size: clamp(24px, 6vw, 52px);
+  font-weight: 700;
+  text-align: center;
+}
+
+#arrival {
+  width: min(92vw, 760px, 150vh);
+  animation: arrival 1.6s ease-out;
+}
+
+@keyframes arrival {
+  from { transform: translateX(-100vw); }
+}
+
+@media (max-height: 500px) {
+  #win p { font-size: 32px; }
+  #arrival { width: min(70vw, 300px); }
+  .sign { font-size: 22px; }
+}

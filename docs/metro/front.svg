@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Čelo vozu 81-717.1 pražského metra -->
+  <path d="M10 20Q12 7 28 5H72Q88 7 90 20V83Q90 87 86 87H14Q10 87 10 83Z" fill="#bfc3c6" stroke="#6d7277" stroke-width="2"/>
+  <rect x="14" y="14" width="72" height="57" rx="6" fill="#1d1f22"/>
+  <g fill="#9fd0ea">
+    <rect x="18" y="24" width="16" height="30" rx="3"/>
+    <rect x="37" y="24" width="27" height="30" rx="3"/>
+    <rect x="67" y="24" width="15" height="30" rx="3"/>
+  </g>
+  <rect x="40" y="46" width="21" height="6" rx="1" fill="#fff"/>
+  <circle cx="23" cy="19" r="2.2" fill="#d6372b"/><circle cx="77" cy="19" r="2.2" fill="#d6372b"/>
+  <g fill="#fff8c4" stroke="#9aa0a5" stroke-width="1.5">
+    <circle cx="22" cy="63" r="4.6"/><circle cx="32" cy="63" r="4.6"/><circle cx="68" cy="63" r="4.6"/><circle cx="78" cy="63" r="4.6"/>
+  </g>
+  <path d="M40 58H60L50 70Z" fill="#fff"/>
+  <path d="M45 64.5V60.5L50 64L55 60.5V64.5" fill="none" stroke="#1d1f22" stroke-width="1.8" stroke-linejoin="round"/>
+  <g fill="#6f757a"><rect x="13" y="75" width="14" height="7"/><rect x="28" y="75" width="14" height="7"/><rect x="43" y="75" width="14" height="7"/><rect x="58" y="75" width="14" height="7"/><rect x="73" y="75" width="14" height="7"/></g>
+  <rect x="40" y="87" width="20" height="8" rx="3" fill="#33373b"/>
+  <g fill="#33373b"><rect x="20" y="87" width="12" height="11" rx="3"/><rect x="68" y="87" width="12" height="11" rx="3"/></g>
+</svg>

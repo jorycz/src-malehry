@@ -6,4 +6,5 @@ const GAMES = [
   { folder: 'velikosti', name: 'Velikosti', icon: '🐘', color: '#ead8d8' },
   { folder: 'male-pocitani', name: 'Malé Počítání', icon: '🍎', color: '#dcd8e8' },
   { folder: 'velke-pocitani', name: 'Velké Počítání', icon: '🧮', color: '#e8e3c8' },
+  { folder: 'metro', name: 'Metro', icon: '🚇', color: '#cbe3d5' },
 ];

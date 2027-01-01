@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160">
+  <!-- Bok čelního vozu 81-717.1 pražského metra, jede doprava -->
+  <path d="M8 40Q10 16 40 14H548Q580 18 588 48L594 70V120Q594 126 588 126H12Q8 126 8 122Z" fill="#c3c7ca" stroke="#6d7277" stroke-width="3"/>
+  <path d="M10 32H590" stroke="#9aa0a5" stroke-width="2"/>
+  <path d="M10 92H590" stroke="#9aa0a5" stroke-width="2"/>
+  <path d="M10 101H590" stroke="#9aa0a5" stroke-width="2"/>
+  <path d="M10 110H590" stroke="#9aa0a5" stroke-width="2"/>
+  <path d="M10 118H590" stroke="#9aa0a5" stroke-width="2"/>
+  <rect x="30" y="34" width="52" height="90" rx="3" fill="#d6372b"/>
+  <rect x="30" y="88" width="52" height="9" fill="#f6c81f"/>
+  <rect x="36" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <rect x="60" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <path d="M56 36V122" stroke="#7d1d16" stroke-width="2"/>
+  <rect x="162" y="34" width="52" height="90" rx="3" fill="#d6372b"/>
+  <rect x="162" y="88" width="52" height="9" fill="#f6c81f"/>
+  <rect x="168" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <rect x="192" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <path d="M188 36V122" stroke="#7d1d16" stroke-width="2"/>
+  <rect x="294" y="34" width="52" height="90" rx="3" fill="#d6372b"/>
+  <rect x="294" y="88" width="52" height="9" fill="#f6c81f"/>
+  <rect x="300" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <rect x="324" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <path d="M320 36V122" stroke="#7d1d16" stroke-width="2"/>
+  <rect x="426" y="34" width="52" height="90" rx="3" fill="#d6372b"/>
+  <rect x="426" y="88" width="52" height="9" fill="#f6c81f"/>
+  <rect x="432" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <rect x="456" y="42" width="16" height="40" rx="4" fill="#9fd0ea"/>
+  <path d="M452 36V122" stroke="#7d1d16" stroke-width="2"/>
+  <rect x="90" y="42" width="64" height="40" rx="6" fill="#9fd0ea" stroke="#5f656a" stroke-width="3"/>
+  <rect x="222" y="42" width="64" height="40" rx="6" fill="#9fd0ea" stroke="#5f656a" stroke-width="3"/>
+  <rect x="354" y="42" width="64" height="40" rx="6" fill="#9fd0ea" stroke="#5f656a" stroke-width="3"/>
+  <rect x="490" y="42" width="34" height="40" rx="6" fill="#9fd0ea" stroke="#5f656a" stroke-width="3"/>
+  <path d="M536 24H550Q574 28 580 52L586 74V98H536Z" fill="#1d1f22"/>
+  <path d="M544 34H551Q567 38 572 54L576 70H544Z" fill="#9fd0ea"/>
+  <circle cx="581" cy="88" r="6" fill="#fff8c4"/>
+  <text x="532" y="115" font-family="sans-serif" font-size="15" font-weight="700" fill="#d6372b">2504</text>
+  <rect x="37" y="126" width="84" height="10" fill="#33373b"/>
+  <circle cx="57" cy="142" r="15" fill="#33373b"/><circle cx="57" cy="142" r="5" fill="#9aa0a5"/>
+  <circle cx="101" cy="142" r="15" fill="#33373b"/><circle cx="101" cy="142" r="5" fill="#9aa0a5"/>
+  <rect x="127" y="126" width="84" height="10" fill="#33373b"/>
+  <circle cx="147" cy="142" r="15" fill="#33373b"/><circle cx="147" cy="142" r="5" fill="#9aa0a5"/>
+  <circle cx="191" cy="142" r="15" fill="#33373b"/><circle cx="191" cy="142" r="5" fill="#9aa0a5"/>
+  <rect x="397" y="126" width="84" height="10" fill="#33373b"/>
+  <circle cx="417" cy="142" r="15" fill="#33373b"/><circle cx="417" cy="142" r="5" fill="#9aa0a5"/>
+  <circle cx="461" cy="142" r="15" fill="#33373b"/><circle cx="461" cy="142" r="5" fill="#9aa0a5"/>
+  <rect x="487" y="126" width="84" height="10" fill="#33373b"/>
+  <circle cx="507" cy="142" r="15" fill="#33373b"/><circle cx="507" cy="142" r="5" fill="#9aa0a5"/>
+  <circle cx="551" cy="142" r="15" fill="#33373b"/><circle cx="551" cy="142" r="5" fill="#9aa0a5"/>
+  <path d="M0 158H600" stroke="#6d7277" stroke-width="4"/>
+</svg>

@@ -24,6 +24,8 @@ Obrázky jsou emoji v seznamu `PICTURES` v `docs/shared/cards.js`, společném p
   Obrázky jsou v `COUNTED` a nejvyšší počty v `LIMITS` na začátku `docs/male-pocitani/game.js`.
 - **Velké Počítání**: hra vymyslí příklad s čísly, dítě vyťuká výsledek a správný zezelená. `=` výsledek prozradí, nový příklad dá 🔄.
   Rozsahy čísel pro tři obtížnosti jsou v `LEVELS` na začátku `docs/velke-pocitani/game.js`.
+- **Metro**: dítě ťukáním otáčí dlaždice s tunelem, dokud nevede od metra do stanice. Správná cesta je vždy jen jedna (`docs/metro/puzzle.js`).
+  Po dojetí se ukáže jméno stanice trasy A, další hra jede do následující. Velikosti a trasy (`LINES`) jsou na začátku `docs/metro/game.js`.
 
 Společné pro obě počítání je `docs/shared/counting.js` a `counting.css`.
 Přetahování obrázků (Třídění, Velikosti) je v `docs/shared/drag.js` a `drag.css`.
