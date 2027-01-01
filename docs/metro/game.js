@@ -187,6 +187,7 @@ function light() {
 
 function rotate(cell) {
   if (riding) return;
+  tapSound();
   // Na displeji vždy po směru hodinových ručiček, překlopené pole na výšku se proto ve hře točí opačně
   turns[cell] = (turns[cell] + (portrait.matches ? 3 : 1)) % 4;
   const tile = tiles[cell];
