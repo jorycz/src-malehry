@@ -52,7 +52,10 @@ function createKeys({ press, erase, equals }) {
     const key = document.createElement('button');
     key.type = 'button';
     key.setAttribute('aria-label', label);
-    key.addEventListener('click', onPress);
+    key.addEventListener('click', () => {
+      tapSound();
+      onPress();
+    });
     keys.append(key);
     return key;
   };
@@ -67,14 +70,21 @@ function createKeys({ press, erase, equals }) {
   // Znak ⌫ v některých písmech chybí
   eraseKey.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H21v14H8.5L2.5 12ZM11.5 9l6 6M17.5 9l-6 6"/></svg>';
 
-  document.getElementById('equals').addEventListener('click', equals);
+  document.getElementById('equals').addEventListener('click', () => {
+    tapSound();
+    equals();
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (/^[0-9]$/.test(event.key)) press(event.key);
-    else if (event.key === 'Backspace') erase();
+    let action = null;
+    if (/^[0-9]$/.test(event.key)) action = () => press(event.key);
+    else if (event.key === 'Backspace') action = erase;
     // Enter na označeném tlačítku ho zmáčkne sám
-    else if (event.key === '=' || (event.key === 'Enter' && !event.target.closest('button, a'))) equals();
+    else if (event.key === '=' || (event.key === 'Enter' && !event.target.closest('button, a'))) action = equals;
+    if (!action) return;
+    tapSound();
+    action();
   });
 }
 

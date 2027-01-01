@@ -112,6 +112,7 @@ function createMiddle() {
 
 function turn(card) {
   if (locked || isOpen(card)) return;
+  tapSound();
   setOpen(card, true);
   turned.push(card);
   if (turned.length === 2) finishRound();

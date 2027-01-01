@@ -38,6 +38,7 @@ function createPicture(picture) {
     element.setPointerCapture(event.pointerId);
     element.classList.add('dragged');
     element.style.transform = 'scale(1.1)';
+    tapSound();
   });
 
   element.addEventListener('pointermove', (event) => {
@@ -64,7 +65,11 @@ function createPicture(picture) {
   element.addEventListener('pointercancel', finish);
 
   // Click s detail 0 je z klávesnice
-  element.addEventListener('click', (event) => { if (event.detail === 0) select(element); });
+  element.addEventListener('click', (event) => {
+    if (event.detail !== 0) return;
+    tapSound();
+    select(element);
+  });
   return element;
 }
 
@@ -101,6 +106,7 @@ function drop(element, target) {
   if (selected) select(selected);
   if (dragRules.accepts(element, target)) {
     element.disabled = true;
+    tapSound();
     dragRules.placed(element, target);
     return;
   }

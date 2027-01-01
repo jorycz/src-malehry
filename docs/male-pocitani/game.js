@@ -164,7 +164,10 @@ function showPictures(box, count, rest) {
 
 createKeys({ press, erase, equals: showResult });
 
-fields.forEach((field, index) => field.addEventListener('click', () => selectField(index)));
+fields.forEach((field, index) => field.addEventListener('click', () => {
+  tapSound();
+  selectField(index);
+}));
 document.getElementById('reset').addEventListener('click', newExample);
 
 // Zadaná čísla po změně operace zůstanou, výsledek je potřeba znovu spočítat

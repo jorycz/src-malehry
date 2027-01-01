@@ -7,6 +7,7 @@ takže web funguje na vlastním serveru, na github.io v podsložce i po otevřen
 
 1. Vytvořit složku hry s `index.html`, např. `docs/puzzle/index.html`. Společný vzhled a tlačítko domů jsou v `docs/shared/style.css`, vzor je `docs/pexeso/`.
    Tlačítko pro celou obrazovku přidá `<script src="../shared/fullscreen.js"></script>`.
+   Při dotyku kartičky se volá `tapSound()` z `docs/shared/tap.js`, ve všech hrách zní stejně.
 2. Přidat řádek do `docs/games.js`. Dlaždice na úvodní stránce se vytvoří sama.
 
 ## Hry s obrázky
@@ -25,7 +26,7 @@ Obrázky jsou emoji v seznamu `PICTURES` v `docs/shared/cards.js`, společném p
 - **Velké Počítání**: hra vymyslí příklad s čísly, dítě vyťuká výsledek a správný zezelená. `=` výsledek prozradí, nový příklad dá 🔄.
   Rozsahy čísel pro tři obtížnosti jsou v `LEVELS` na začátku `docs/velke-pocitani/game.js`.
 - **Metro**: dítě ťukáním otáčí dlaždice s tunelem, dokud nevede od metra do stanice. Správná cesta je vždy jen jedna (`docs/metro/puzzle.js`).
-  Otočení dlaždice ťukne (`docs/shared/tap.js`). Po spojení zazní gong, hlášení o zavírání dveří (`doors.mp3`, počítačová řeč) a zvuk jízdy (`sound.js`).
+  Po spojení zazní gong, hlášení o zavírání dveří (`doors.mp3`, počítačová řeč) a zvuk jízdy (`sound.js`).
   Po dojetí se ukáže jméno stanice trasy A, další hra jede do následující. Velikosti a trasy (`LINES`) jsou na začátku `docs/metro/game.js`.
 
 Společné pro obě počítání je `docs/shared/counting.js` a `counting.css`.
