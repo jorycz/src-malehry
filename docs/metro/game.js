@@ -24,7 +24,7 @@ const GONG = 1500;
 const HALT = 1300;
 
 // Délka jízdy v milisekundách na jedno políčko a její meze
-const RIDE = { cell: 260, min: 2200, max: 6500 };
+const RIDE = { cell: 520, min: 4400, max: 13000 };
 
 const PATHS = { straight: 'M0 50H100', curve: 'M0 50A50 50 0 0 1 50 100', end: 'M50 50H100' };
 
