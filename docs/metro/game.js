@@ -31,6 +31,9 @@ const PATHS = { straight: 'M0 50H100', curve: 'M0 50A50 50 0 0 1 50 100', end: '
 const field = document.getElementById('field');
 const win = document.getElementById('win');
 const station = document.getElementById('station');
+const map = document.getElementById('map');
+const terminus = document.getElementById('terminus');
+const stops = document.getElementById('stops');
 const portrait = matchMedia('(orientation: portrait)');
 
 let size = null;
@@ -58,11 +61,36 @@ function saveStop() {
   } catch { /* jízda začne příště od začátku */ }
 }
 
-// Na konečné se metro otočí a jede zpět
-function stationName() {
+// Pořadí stanice, do které se jede, a jestli se k ní jede ve směru seznamu. Na konečné se metro otočí a jede zpět.
+// Úplně první jízda je začátek trasy, ukazuje se tedy už směr, kterým se bude pokračovat.
+function heading() {
   const count = line.stations.length;
   const position = stop0 % (2 * count - 2);
-  return line.stations[position < count ? position : 2 * count - 2 - position];
+  return {
+    index: position < count ? position : 2 * count - 2 - position,
+    forward: stop0 === 0 || (position > 0 && position < count),
+  };
+}
+
+function stationName() {
+  return line.stations[heading().index];
+}
+
+// Linka jako v pražském metru: projetý úsek je šedý, na aktuální stanici je šipka ve směru jízdy
+function drawMap() {
+  const { index, forward } = heading();
+  map.classList.toggle('backward', !forward);
+  terminus.textContent = line.stations[forward ? line.stations.length - 1 : 0];
+  stops.replaceChildren(...line.stations.map((name, i) => {
+    const item = document.createElement('li');
+    // Čára u stanice vede k následující v seznamu
+    item.classList.toggle('done', forward ? i < index : i >= index);
+    item.classList.toggle('passed', forward ? i < index : i > index);
+    if (i === index) item.setAttribute('aria-current', 'location');
+    item.innerHTML = '<span class="dot"></span><span class="name"></span>';
+    item.lastElementChild.textContent = name;
+    return item;
+  }));
 }
 
 // Překlopení pole na výšku prohodí nahoru s doleva a dolů s doprava
@@ -260,6 +288,7 @@ function drive() {
 
 function arrive() {
   station.textContent = stationName();
+  drawMap();
   stop0++;
   saveStop();
   win.hidden = false;

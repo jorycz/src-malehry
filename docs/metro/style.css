@@ -70,21 +70,23 @@ body { --line: #00a562; }
   pointer-events: none;
 }
 
-/* Konec: cedule se jménem stanice a přijíždějící vůz */
-#win { gap: clamp(10px, 3vh, 28px); overflow: hidden; }
+/* Konec: cedule se jménem stanice, přijíždějící vůz a mapa trasy */
+#win { gap: clamp(6px, 2vh, 28px); overflow: hidden; }
+
+#win > p { font-size: clamp(32px, min(11vw, 8vh), 96px); }
 
 .sign {
   padding: .25em .9em;
   border-radius: 14px;
   background: var(--line);
   color: #fff;
-  font-size: clamp(24px, 6vw, 52px);
+  font-size: clamp(22px, min(6vw, 5.5vh), 52px);
   font-weight: 700;
   text-align: center;
 }
 
 #arrival {
-  width: min(92vw, 760px, 150vh);
+  width: min(92vw, 560px, 60vh);
   animation: arrival 1.6s ease-out;
 }
 
@@ -92,10 +94,177 @@ body { --line: #00a562; }
   from { transform: translateX(-100vw); }
 }
 
+#win #again {
+  width: clamp(72px, 16vh, 150px);
+  height: clamp(72px, 16vh, 150px);
+  font-size: clamp(40px, 8vh, 80px);
+}
+
+/* Mapa trasy. Na šířku vodorovná linka se šikmými názvy, na výšku svislá se zastávkami pod sebou. */
+#map {
+  --name: clamp(10px, 1.5vw, 19px);
+  --passed: #b6b9bc;
+  --turn: 0deg;
+  max-width: 98vw;
+  padding: 8px 10px 4px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 14%);
+}
+
+#map.backward { --turn: 180deg; }
+
+#map p {
+  margin: 0;
+  font-size: clamp(14px, 2.4vh, 22px);
+  font-weight: 400;
+  text-align: center;
+}
+
+#map p b { color: var(--line); }
+
+/* Šipka ve směru jízdy v nadpisu a na aktuální stanici */
+.arrow, [aria-current] .dot::after {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  background: var(--line);
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  transform: rotate(var(--turn));
+}
+
+#stops {
+  display: flex;
+  width: min(94vw, 1300px);
+  margin: 0;
+  /* Místo pro šikmé názvy nad linkou a napravo od poslední stanice */
+  padding: calc(var(--name) * 7.4) calc(var(--name) * 5) 0 0;
+  list-style: none;
+}
+
+#stops li {
+  position: relative;
+  flex: 1;
+  height: 38px;
+}
+
+#stops li::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 50%;
+  width: 100%;
+  height: 8px;
+  background: var(--line);
+}
+
+#stops li.done::before { background: var(--passed); }
+#stops li:last-child::before { display: none; }
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% -50%;
+}
+
+.passed .dot { border-color: var(--passed); }
+
+[aria-current] .dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #ffd83d;
+  font-size: 18px;
+  animation: here 1.2s ease-in-out infinite alternate;
+}
+
+[aria-current] .dot::after { content: ""; }
+
+@keyframes here {
+  to { box-shadow: 0 0 0 7px rgb(255 216 61 / 55%); }
+}
+
+.name {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  font-size: var(--name);
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  rotate: -50deg;
+}
+
+.passed .name { color: #96999c; }
+
+[aria-current] .name {
+  font-weight: 700;
+  color: #000;
+}
+
+@media (orientation: portrait) {
+  #map {
+    --name: clamp(12px, 2vh, 22px);
+    --row: clamp(16px, 45vh / 17, 34px);
+    --turn: 90deg;
+    padding: 8px 22px;
+  }
+
+  /* Výška bez lišt prohlížeče na telefonu */
+  @supports (height: 100dvh) {
+    #map { --row: clamp(16px, 45dvh / 17, 34px); }
+  }
+
+  #map.backward { --turn: -90deg; }
+
+  #stops {
+    flex-direction: column;
+    width: auto;
+    padding: 4px 0 0;
+  }
+
+  #stops li { flex: none; height: var(--row); }
+
+  #stops li::before {
+    top: 50%;
+    left: 12px;
+    width: 8px;
+    height: 100%;
+  }
+
+  .dot { left: 16px; width: 13px; height: 13px; }
+
+  [aria-current] .dot { width: 28px; height: 28px; font-size: 16px; }
+
+  .name {
+    position: static;
+    display: block;
+    padding-left: 42px;
+    line-height: var(--row);
+    rotate: none;
+  }
+
+  #win > p { font-size: clamp(30px, min(11vw, 5.5vh), 72px); }
+  #win #again { width: clamp(68px, 11vh, 150px); height: clamp(68px, 11vh, 150px); font-size: clamp(36px, 6vh, 80px); }
+  .sign { font-size: clamp(22px, min(6vw, 4vh), 48px); }
+  #arrival { width: min(70vw, 420px, 22vh); }
+}
+
+/* Telefon na šířku: nízký displej, vůz ani nápis Hurá se nevejdou */
 @media (max-height: 500px) {
-  #win p { font-size: 32px; }
-  #arrival { width: min(70vw, 300px); }
+  #win > p, #arrival { display: none; }
   .sign { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-current] .dot { animation: none; }
 }
 
 /* Devět velikostí potřebuje víc místa, aby tlačítka vlevo nebyla nalepená na sobě */
